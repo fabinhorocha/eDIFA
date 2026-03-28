@@ -1,0 +1,10 @@
+/Tenaris.Confab.eDifa.WebAPI/bin
+/Tenaris.Confab.eDifa.WebAPI/obj
+/Tenaris.Confab.eDifa.Services/bin
+/Tenaris.Confab.eDifa.Repositories/bin
+/Tenaris.Confab.eDifa.Domain/bin
+/packages
+/Tenaris.Confab.eDifa.Services/obj
+/Tenaris.Confab.eDifa.Repositories/obj
+/Tenaris.Confab.eDifa.Domain/obj
+/.vs

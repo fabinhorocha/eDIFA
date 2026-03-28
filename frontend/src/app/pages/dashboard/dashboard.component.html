@@ -1,0 +1,47 @@
+<div class="accordion-container">
+    <nb-accordion multi>
+      <nb-accordion-item *ngFor="let equipmentIndicators of companyOverviewData?.equipmentIndicators" [expanded]="true">
+        <nb-accordion-item-header>
+            {{ equipmentIndicators.Zone.Description }} - {{ equipmentIndicators.Equipment.Description }}
+        </nb-accordion-item-header>
+        <nb-accordion-item-body>
+            <div class="row">
+               <div class=".col-md-2" *ngFor="let groupDetail of equipmentIndicators?.groupDetails" style="width: calc(50% - 1rem); margin: 0 0.5rem;">
+                  <nb-card>                    
+                    <nb-card-body style="min-height: 270px;">                        
+                        <table class="table table-borderless">
+                            <thead class="thead-light">
+                              <tr>
+                                <th scope="col">
+                                    <!-- <a routerLink="{{groupDetail.QuickAccess.Url}}/{{ equipmentIndicators.Equipment.idEquipment}}" style="text-decoration: underline !important;">{{groupDetail.GroupDescription}}</a> -->
+                                    <a routerLink="" (click)="onGoToPage(groupDetail.QuickAccess.Url,equipmentIndicators.Equipment)" style="text-decoration: underline !important;">{{groupDetail.GroupDescription}}</a>
+                                </th>
+                                <th scope="col">Un.</th>
+                                <th scope="col">Delta</th>
+                                <th scope="col">Real</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr *ngFor="let itemDetail of groupDetail?.Details">
+                                <td>{{ itemDetail.ItemDescription }}</td>
+                                <td>
+                                    {{ itemDetail.Unit }}
+                                </td>
+                                <td [ngStyle]="{'color': itemDetail.Variation < 0 ? 'red':'green'}">
+                                    <nb-icon [icon]="itemDetail.Variation >= 0 ? 'arrow-up' : 'arrow-down'" pack="eva"></nb-icon>
+                                  
+                                    {{ itemDetail.Variation }}
+                                </td>
+                                <td nbTooltip="{{ itemDetail.Std }}">{{ itemDetail.Real}}</td>
+                              </tr>
+                            </tbody>
+                        </table>
+                    </nb-card-body>
+                  </nb-card>    
+              </div>              
+            </div>                
+        </nb-accordion-item-body>
+      </nb-accordion-item>      
+    </nb-accordion>
+</div>
+

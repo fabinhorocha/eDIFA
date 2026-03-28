@@ -1,0 +1,15 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="Tenaris.Confab.eDifa.Repositories.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="dbConnectionTFC" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">Data Source=CFBAUTOTFC;Initial Catalog=TFCWelded2;Persist Security Info=True;User ID=sa;Password=Cfbautotfc</Value>
+    </Setting>
+    <Setting Name="dbConnectionEDifa" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">Data Source=CFBAUTODW;Initial Catalog=eDifaConfab;Persist Security Info=True;User ID=sa;Password=Cfbautodw</Value>
+    </Setting>
+    <Setting Name="dbConnectionEQuality" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">Data Source=172.18.88.7;Initial Catalog=eQualityConfabV5;Persist Security Info=True;User ID=sa;Password=CFBautoequality</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

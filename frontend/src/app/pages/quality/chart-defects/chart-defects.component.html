@@ -1,0 +1,70 @@
+    
+<nb-card-body>                    
+
+    <div class="row" >
+        <div class="col-lg-12">
+
+
+                <nb-flip-card  [showToggleButton]="false" [flipped]="flippedRework">
+                        <nb-card-front>
+                                <nb-card>
+                                        <nb-card-header>
+                                            <div>Gráfico - Retrabalho</div>                        
+                                            </nb-card-header>           
+                                            <nb-card-body>      
+                                                <div echarts [options]="chartOptionRework" [merge]="updateOptionRework" [style.height.px]="chartHeight" (chartClick)="chartClickedRework($event)"></div>
+                                            </nb-card-body>
+                                            <nb-icon icon="chevron-right-outline" pack="eva" class="flip-icon" (click)="toggleRework()"></nb-icon>
+                                    </nb-card>       
+                        </nb-card-front>
+                        <nb-card-back>
+                            <nb-card>
+                                     <nb-card-header>
+                                            <div>Visão Detalhada - Retrabalho</div>                        
+                                    </nb-card-header>    
+                                    <nb-card-body>      
+                                            <edf-table-rework></edf-table-rework>                                            
+                                    </nb-card-body>    
+                                    <nb-icon icon="chevron-right-outline" pack="eva" class="flip-icon" (click)="toggleRework()"></nb-icon>                                                                            
+                            </nb-card>                                               
+                        </nb-card-back>
+            </nb-flip-card>
+                    
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+
+                    <nb-flip-card  [showToggleButton]="false" [flipped]="flippedRejection">
+                    <nb-card-front>
+                            <nb-card>
+                                    <nb-card-header>
+                                        <div>Gráfico - Rejeição</div>                        
+                                        </nb-card-header>           
+                                        <nb-card-body>      
+                                                <div echarts [options]="chartOptionRejection" [merge]="updateOptionRejection" [style.height.px]="chartHeight" (chartClick)="chartClickedRejection($event)"></div>
+                                        </nb-card-body>
+                                        <nb-icon icon="chevron-right-outline" pack="eva" class="flip-icon" (click)="toggleRejection()"></nb-icon>
+                                </nb-card>
+                    </nb-card-front>
+                    <nb-card-back>
+                        <nb-card>
+                                <nb-card-header>
+                                        <div>Visão Detalhada - Rejeição</div>                        
+                                </nb-card-header>    
+                                <nb-card-body>      
+                                        <edf-table-rejection></edf-table-rejection>
+                                </nb-card-body>
+                            <nb-icon icon="chevron-right-outline" pack="eva" class="flip-icon" (click)="toggleRejection()"></nb-icon>           
+                        </nb-card>        
+                    </nb-card-back>
+        </nb-flip-card>
+                
+            
+        </div>
+    </div>
+
+
+
+</nb-card-body>
+

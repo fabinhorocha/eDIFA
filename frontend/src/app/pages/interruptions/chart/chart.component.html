@@ -1,0 +1,16 @@
+<nb-card-header>
+        <div>Gráfico de Interrupções</div>                        
+</nb-card-header>           
+<nb-card-body>                    
+    <div style="text-align: right;">
+        <nb-select multiple placeholder="Tipos" [selected]="selectedTypes" (selectedChange)="changeSelected($event)">
+            <nb-option value='PE'>PE</nb-option>
+            <nb-option value='PP'>PP</nb-option>
+            <nb-option value='PNO'>PNO</nb-option>
+            <nb-option value='PO'>PO</nb-option>
+        </nb-select>
+    </div>
+    
+    <div echarts [options]="chartOption" [merge]="updateOptions" [style.height.px]="chartHeight" (chartClick)="chartClicked($event)"></div>
+    
+</nb-card-body>

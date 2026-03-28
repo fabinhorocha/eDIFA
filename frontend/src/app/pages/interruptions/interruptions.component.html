@@ -1,0 +1,22 @@
+
+ 
+<div class="row">
+    <div class="col-lg-12">
+        <nb-flip-card  [showToggleButton]="false" [flipped]="flipped">
+            <nb-card-front>
+                <nb-card> 
+                        <edf-chart  (selectTypes)="changeType($event)" (clickChart)="changeTable($event)"></edf-chart>
+                        <nb-icon icon="chevron-right-outline" pack="eva" class="flip-icon" (click)="toggle()"></nb-icon>
+                    </nb-card>           
+            </nb-card-front>
+            <nb-card-back>
+                <nb-card>
+                    <edf-table></edf-table>
+                    <nb-icon icon="chevron-right-outline" pack="eva" class="flip-icon" (click)="toggle()"></nb-icon>           
+                </nb-card>        
+            </nb-card-back>
+        </nb-flip-card>
+    </div>
+</div>
+
+    

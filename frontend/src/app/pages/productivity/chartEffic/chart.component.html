@@ -1,0 +1,6 @@
+<nb-card-header>
+        <div>Gráfico de Rendimento</div>                        
+</nb-card-header>           
+<nb-card-body>                    
+    <div echarts [options]="chartOption" [merge]="updateOptions" [style.height.px]="chartHeight" (chartClick)="chartClicked($event)"></div>
+</nb-card-body>

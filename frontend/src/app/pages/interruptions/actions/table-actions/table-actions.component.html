@@ -1,0 +1,29 @@
+<table datatable [dtOptions]="dtOptions"  [dtTrigger] = "dtTrigger" class="display">
+    <thead>
+            <tr>                                                
+                    <th style="text-align: center;">Fábrica</th>
+                    <th>Interrupção</th>                
+                    <th>Problema</th>                                                
+                    <th>Ação</th>                                                
+                    <th style="text-align: center;">Prazo</th>
+                    <th style="text-align: center;">Tempo de Impacto</th>
+                    <th style="text-align: center;">Responsável</th>
+                    <th style="text-align: center;">Situação</th>                    
+            </tr>
+    </thead>
+    <tbody>
+            <tr  *ngFor="let i of viewDataSumary; index as idx ">                                                
+                    <td style="text-align: center;">{{ i.actionInterruptions[0].interruptionHistory.Equipment.Zone.Description}}</td>
+                    <td>{{ i.intCode.literalCode}} - {{i.intCode.Description}}</td>
+                    <td>{{ i.Problem }}</td>                                    
+                    <td>{{ i.actionPlan }}</td> 
+                    <td style="text-align: center;">{{ i.dtDeadLine | date:'dd/MM/yyyy'}}</td>
+                    <td style="text-align: center;">{{ i.vlTime }}</td>
+                    <td style="text-align: center;">{{ i.Owner }}</td>
+                    <td style="text-align: center;">                                
+                                <nb-icon  nbTooltip="{{i.StatusLegend.name}}" nbTooltipPlacement="top" icon="radio-button-on" [ngStyle]="{'color': i.StatusLegend.color}" style="cursor:pointer;" (click)="showActions(i)"></nb-icon>                                          
+                    </td>
+                   
+            </tr>
+    </tbody>
+</table>    

@@ -1,0 +1,19 @@
+@import '../../../@theme/styles/themes';
+
+@include nb-install-component() {
+
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+}
+
+
+.toggle-icon {
+  position: absolute;
+  top: 0.5rem;
+  right: 1.25rem;
+  @include nb-rtl(right, auto);
+  @include nb-rtl(left, 1.25rem);
+  cursor: pointer;
+}

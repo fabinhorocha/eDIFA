@@ -1,0 +1,106 @@
+
+<nb-card-header>
+        <div>Visão Detalhada</div>                        
+</nb-card-header>       
+<nb-card-body>
+
+        <nb-reveal-card [showToggleButton]="false" [revealed]="revealed">
+                <nb-card-front>
+                  <nb-card size="medium">
+                            <nb-card-header style="height: 15px;">
+                                                               
+                            </nb-card-header>    
+                            <nb-card-body>
+                                <table  datatable [dtOptions]="dtOptions"  [dtTrigger] = "dtTrigger" class="display">
+                                        <thead>
+                                            <tr>
+                                                <!-- <th></th> -->
+                                                <th>Fábrica</th>
+                                                <th style="text-align: center;">Código</th>                
+                                                <th>Descrição</th>
+                                                <!-- <th style="text-align: center;">Média</th> -->
+                                                <th style="text-align: center;">Qtde</th>
+                                                <th style="text-align: center;">Minutos</th>
+                                                <th style="text-align: center;">Horas</th>
+                                                <th style="text-align: center;">Qtde Equip</th>
+                                                <th style="text-align: center;">Minutos Equip</th>
+                                                <th style="text-align: center;">Ações</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr  *ngFor="let i of viewDataSumary; index as idx ">
+                                                
+                                                <td>{{ i.zone.Description }}</td>
+                                                <td style="text-align: center;">{{ i.intCode.literalCode }}</td>
+                                                <td>{{ i.intCode.Description }}</td>                                    
+                                                <td style="text-align: center;">                                                    
+                                                        <nb-actions size="medium">                                                        
+                                                                <nb-action  icon="list-outline" badgeText="{{i.qty}}" badgeStatus="danger" badgePosition="bottom right" (click)="showDetails(i)">                                                 
+                                                                </nb-action>                                                                
+                                                        </nb-actions>
+                                                </td>
+                                                <td style="text-align: center;">{{ i.minutes.toFixed(2)}}</td>
+                                                <td style="text-align: center;">{{ i.hours.toFixed(2)}}</td>
+                                                <td style="text-align: center;">{{ i.qtyEquip }}</td>
+                                                <td style="text-align: center;">{{ i.minutesEquip.toFixed(2)}}</td>                
+                                                <td style="text-align: center;">
+                                                
+                                                    <nb-actions size="medium">
+                                                        
+                                                        <nb-action  icon="list-outline" badgeText="{{i.qtyActions}}" badgeStatus="info" badgePosition="bottom right">                                                 
+                                                        </nb-action>
+                                                        
+                                                    </nb-actions>
+                                                    
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                </table>    
+                             </nb-card-body>   
+                            <nb-icon class="toggle-icon" icon="chevron-up-outline" pack="eva" (click)="toggleView()"></nb-icon>
+                  </nb-card>
+                </nb-card-front>
+                <nb-card-back>
+                  <nb-card size="medium">
+                            <nb-card-header style="height: 15px;">
+                                                               
+                            </nb-card-header>    
+                            <nb-card-body>
+                                <table  datatable [dtOptions]="dtOptions"  [dtTrigger] = "dtTriggerDetails" class="display">
+                                        <thead>
+                                            <tr>
+                                                    <th style="text-align: center;">
+                                                            <input type="checkbox" (change)="checkAll($event)" />
+                                                        </th>
+                                                    <th>Equipamento</th>
+                                                    <th style="min-width: 250px; max-width: 350px;">Comentário</th>                
+                                                    <th>Data</th>
+                                                    <th style="text-align: center;">Minutos</th>
+                                                    <th style="text-align: center;">Horas</th>
+                                                    <th style="text-align: center;">Ação</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr *ngFor="let i of interruption?.detailsInt">
+                                                        <td style="text-align: center;"><input type="checkbox" [(ngModel)]="i.checkAction" [disabled]="i.actionInterruption" /></td>
+                                                        <td>{{ i.Equipment.Description }}</td>
+                                                        <td style="min-width: 250px; max-width: 350px;">{{ i.Comments }}</td>
+                                                        <td>{{ i.initialDate | date:'dd/MM/yyyy HH:mm:ss' }}</td>
+                                                        <td style="text-align: center;">{{ (i.Diff/60).toFixed(2)}}</td>
+                                                        <td style="text-align: center;">{{ ((i.Diff/60)/60).toFixed(2)}}</td>
+                                                        <td style="text-align: center;">                
+                                                                <nb-actions size="medium">                                                                        
+                                                                        <nb-action  icon="list-outline" badgeText="{{i.actionInterruption ? 1 : 0}}" badgeStatus="info" badgePosition="bottom right" (click)="showActions(i, interruption)">                                                 
+                                                                        </nb-action>                                                                        
+                                                                </nb-actions>                                                                              
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                </table>    
+                            </nb-card-body>
+                            <nb-icon class="toggle-icon" icon="chevron-down-outline" pack="eva" (click)="toggleView()"></nb-icon>
+                  </nb-card>
+                </nb-card-back>
+              </nb-reveal-card>
+             
+</nb-card-body>        

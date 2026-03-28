@@ -1,0 +1,55 @@
+    
+<nb-card-body>                    
+
+  <div class="row" >
+      <div class="col-lg-12">
+              <nb-flip-card  [showToggleButton]="false" [flipped]="flipped">
+                      <nb-card-front>
+                              <nb-card>
+                                      <nb-card-header>
+                                          <div>Gráfico de Ações</div>                        
+                                          </nb-card-header>           
+                                          <nb-card-body>  
+                                                <div class="row">
+                                                        <div class="col-lg-4">
+                                                                <ng-select [items]="actionFilters?.users"                                                                                                                                     
+                                                                        [multiple]="true"
+                                                                        placeholder="Usuários"
+                                                                        [(ngModel)]="selectedUsers"
+                                                                        (change) = changeUsers($event)
+                                                                        >
+                                                                </ng-select> 
+                                                        </div>
+                                                        <div class="col-lg-8">
+                                                                <ng-select [items]="actionFilters?.status"  
+                                                                        bindLabel="name"                                                                                                                            
+                                                                        [multiple]="true"
+                                                                        placeholder="Situação"
+                                                                        [(ngModel)]="selectedStatus"
+                                                                        (change) = changeStatus($event)
+                                                                        >
+                                                                </ng-select> 
+                                                        </div>
+                                                </div>   
+                                              <div echarts [options]="chartOption" [merge]="updateOption" [style.height.px]="chartHeight" (chartClick)="chartClicked($event)"></div>
+                                          </nb-card-body>
+                                          <nb-icon icon="chevron-right-outline" pack="eva" class="flip-icon" (click)="toggle()"></nb-icon>
+                                  </nb-card>       
+                      </nb-card-front>
+                      <nb-card-back>
+                          <nb-card>
+                                   <nb-card-header>
+                                          <div>Visão Detalhada</div>                        
+                                  </nb-card-header>    
+                                  <nb-card-body>      
+                                          <edf-table-actions [StatusLegend] = "actionFilters?.status" (clickTable)="toggleReload()"></edf-table-actions>                                            
+                                  </nb-card-body>    
+                                  <nb-icon icon="chevron-right-outline" pack="eva" class="flip-icon" (click)="toggle()"></nb-icon>                                                                            
+                          </nb-card>                                               
+                      </nb-card-back>
+          </nb-flip-card>                  
+      </div>
+  </div>
+
+</nb-card-body>
+

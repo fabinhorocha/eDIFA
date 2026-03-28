@@ -1,0 +1,78 @@
+<nb-reveal-card [showToggleButton]="false" [revealed]="revealed">
+        <nb-card-front>
+                <nb-card>
+                        <nb-card-header>                                                
+                        </nb-card-header>  
+                        <nb-card-body>
+                                <table datatable [dtOptions]="dtOptions"  [dtTrigger] = "dtTrigger" class="display">
+                                        <thead>
+                                                <tr>                                                
+                                                        <th>Fábrica</th>
+                                                        <th style="text-align: center;">Código</th>                
+                                                        <th>Descrição</th>                                                
+                                                        <th style="text-align: center;">Qtde</th>                                                
+                                                        <th style="text-align: center;">Ações</th>
+                                                </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr  *ngFor="let i of viewDataSumary; index as idx ">                                                
+                                                        <td>{{ i.Factory }}</td>
+                                                        <td style="text-align: center;">{{ i.DefectCode }}</td>
+                                                        <td>{{ i.DefectDesc }}</td>                                    
+                                                        <td style="text-align: center;">                                                    
+                                                                <nb-actions size="medium">                                                        
+                                                                        <nb-action  icon="list-outline" badgeText="{{i.Qty}}" badgeStatus="danger" badgePosition="bottom right" (click)="showDetails(i)">                                                 
+                                                                        </nb-action>                                                                
+                                                                </nb-actions>
+                                                        </td>                                                    
+                                                        <td style="text-align: center;">                                                        
+                                                                <nb-actions size="medium">                                                                
+                                                                <nb-action  icon="list-outline" badgeText="{{i.QtyActions}}" badgeStatus="info" badgePosition="bottom right" (click)="showActions(i)">                                                 
+                                                                </nb-action>                                                                
+                                                                </nb-actions>                                                                
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                </table>    
+                        </nb-card-body>   
+                        <nb-icon class="toggle-icon" icon="chevron-up-outline" pack="eva" (click)="toggleView()"></nb-icon>
+                </nb-card>
+        </nb-card-front>
+        <nb-card-back>
+                <nb-card>
+                        <nb-card-header>                                                
+                        </nb-card-header>  
+                        <nb-card-body>
+                                <table  datatable [dtOptions]="dtOptions"  [dtTrigger] = "dtTriggerDetails" class="display">
+                                        <thead>
+                                                <tr>
+                                                        <th>Estação</th>
+                                                        <th>Descrição</th>
+                                                        <th>Data</th>                
+                                                        <th style="text-align: center;">Tubo</th>
+                                                        <th style="text-align: center;">Aplicação</th>                                                    
+                                                        <th style="text-align: center;">Ação</th>
+                                                </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr *ngFor="let i of defect?.DetailsDefect">                                                        
+                                                        <td>{{ i.Station }}</td>
+                                                        <td>{{ i.StationDesc }}</td>
+                                                        <td>{{ i.DateDefect | date:'dd/MM/yyyy HH:mm:ss'}}</td>
+                                                        <td style="text-align: center;">{{ i.Tube}}</td>
+                                                        <td style="text-align: center;">{{ i.ApplicationNumber}}</td>                                                       
+                                                        <td style="text-align: center;">                
+                                                                <nb-actions size="medium">                                                                        
+                                                                        <nb-action  icon="list-outline" badgeText="{{i.Action ? 1 : 0}}" badgeStatus="info" badgePosition="bottom right" (click)="showActions(defect, i)">                                                 
+                                                                        </nb-action>                                                                        
+                                                                </nb-actions>                                                                              
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                </table>    
+                        </nb-card-body>
+                        <nb-icon class="toggle-icon" icon="chevron-down-outline" pack="eva" (click)="toggleView()"></nb-icon>
+                </nb-card>
+        </nb-card-back>
+</nb-reveal-card>
+             

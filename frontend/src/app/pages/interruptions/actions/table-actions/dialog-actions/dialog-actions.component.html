@@ -1,0 +1,104 @@
+<form (ngSubmit)="submit()" ngNativeValidate>
+    <nb-card [nbSpinner]="loading"
+            nbSpinnerStatus="danger"
+            nbSpinnerSize="large"
+            nbSpinnerMessage="Aguarde...">
+            <nb-card-header>
+
+                    <div class="row">
+                            <div class="col-10"><nb-icon icon="edit-outline" pack="eva"></nb-icon><span style="flex: 1 0 auto;">Ação</span></div>
+                            <div class="col-2" style="text-align: right;"><nb-icon class="close-icon" icon="close-outline" pack="eva" (click)="cancel()"></nb-icon></div>
+                    </div>
+                            
+            </nb-card-header>
+            <nb-card-body>
+
+                                    <div class="row">
+                                            <div class="col-4">
+                                                    <input type="text" name="zone" nbInput fullWidth placeholder="Fábrica" readonly nbTooltip="Fábrica" nbTooltipPlacement="top" nbTooltipStatus="danger" [(ngModel)]="interruptAction.actionInterruptions[0].interruptionHistory.Equipment.Zone.Description">
+                                            </div>
+                                            <div class="col-8">
+                                                    <input type="text" name="intCode" nbInput fullWidth placeholder="Interrupção" readonly nbTooltip="Interrupção" nbTooltipPlacement="top" nbTooltipStatus="danger" [(ngModel)]="interruptAction.intCode.literalCode + ' - '+ interruptAction.intCode.Description">
+                                            </div>
+                                            
+
+                                    </div>
+                                   
+                                    <div class="row">
+                                            <div class="col-6">
+                                                    <textarea required nbInput name="problem"  fullWidth placeholder="Problema" nbTooltip="Problema" nbTooltipPlacement="top" nbTooltipStatus="danger" [(ngModel)]="interruptAction.Problem"></textarea>
+                                                   
+                                            </div>
+                                            <div class="col-6">
+                                                    <textarea required nbInput name="action"  fullWidth placeholder="Ação"  nbTooltip="Ação" nbTooltipPlacement="top" nbTooltipStatus="danger" [(ngModel)]="interruptAction.actionPlan" ></textarea>
+                                            </div>
+                                    </div>
+                                    <div class="row">                                               
+                                            <div class="col-4">
+                                                                    
+                                                            <div class="form-group">
+                                                                    <div class="input-group">
+                                                                            <input required class="form-control inputDate" placeholder="Prazo" style="width: 170px;"
+                                                                                    name="dpDeadLine"  ngbDatepicker #dpDeadLine="ngbDatepicker" nbTooltip="Prazo" nbTooltipPlacement="top" nbTooltipStatus="danger" [(ngModel)]="deadLine">
+                                                                            <div class="input-group-append">
+                                                                            <button class="btn btn-outline-secondary calendar" (click)="dpDeadLine.toggle()" type="button"></button>
+                                                                            </div>
+                                                                    </div>
+                                                            </div> 
+                                                            
+                                                    
+                                            </div>
+                                            <div class="col-2">
+                                     
+                                                    <input type="number"  required id="time" name="time" nbInput fullWidth placeholder="Tempo de Impacto"  nbTooltip="Tempo de Impacto" nbTooltipPlacement="top" nbTooltipStatus="danger" [(ngModel)]="interruptAction.vlTime">
+                                                    
+                                            </div>
+                                            <div class="col-4">
+                                                    <input type="text" required name="owner" nbInput fullWidth placeholder="Responsável" nbTooltip="Responsável" nbTooltipPlacement="top" nbTooltipStatus="danger" [(ngModel)]="interruptAction.Owner">
+                                            </div>
+
+                                            <div div class="col-2">                                                        
+                                                    <nb-toggle name="chkDone" status="basic" [(ngModel)]="interruptAction.Done">Concluído</nb-toggle>
+                                            </div>
+                                    </div>  
+                                    <div class="row">
+                                                <div class="col-12">  
+                                                        
+                                                                <table  datatable [dtOptions]="dtOptions"  [dtTrigger] = "dtTrigger" class="display">
+                                                                        <thead>
+                                                                                <tr>
+                                                                                        <th></th>
+                                                                                        <th>Equipamento</th>
+                                                                                        <th style="min-width: 250px; max-width: 350px;">Comentário</th>                
+                                                                                        <th>Data</th>
+                                                                                        <th style="text-align: center;">Minutos</th>
+                                                                                        <th style="text-align: center;">Horas</th>                                                                  
+                                                                                </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                                <tr *ngFor="let i of interruptAction.actionInterruptions">
+                                                                                        <td><input type="checkbox" [(ngModel)]="i.interruptionHistory.checkAction"  [ngModelOptions]="{standalone: true}" (change)="calcTime()" /></td>
+                                                                                        <td>{{ i.interruptionHistory.Equipment.Description }}</td>
+                                                                                        <td style="min-width: 250px; max-width: 350px;">{{ i.interruptionHistory.Comments }}</td>
+                                                                                        <td>{{ i.interruptionHistory.initialDate | date:'dd/MM/yyyy HH:mm:ss' }}</td>
+                                                                                        <td style="text-align: center;">{{ (i.interruptionHistory.Diff/60).toFixed(2)}}</td>
+                                                                                        <td style="text-align: center;">{{ ((i.interruptionHistory.Diff/60)/60).toFixed(2)}}</td>
+                                                                                </tr>
+                                                                        </tbody>
+                                                                </table> 
+                                                </div>
+                                        </div>                    
+                            
+            </nb-card-body>
+           
+            <nb-card-footer>
+                          
+                            
+                    <button style="margin:5px;" type="submit" outline  nbButton status="success"><nb-icon icon="save-outline"></nb-icon>Salvar</button>                                          
+                    <!-- <button style="margin:5px;" nbButton type="button" outline  status="danger" [hidden]="!interruptAction?.idAction" (click)="delete()"><nb-icon icon="trash-2-outline"></nb-icon>Excluir</button>  -->
+                            
+                                               
+            </nb-card-footer>
+           
+    </nb-card>
+</form>

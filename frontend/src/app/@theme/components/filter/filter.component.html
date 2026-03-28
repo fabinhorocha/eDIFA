@@ -1,0 +1,115 @@
+<nb-card>
+    <nb-card-header style="height: 3rem;">
+    <nb-icon icon="funnel-outline"></nb-icon>
+    <span class="menu-title">Filtros</span>
+    </nb-card-header>
+    <nb-card-body>
+                <nb-card class="nbCardChild"> 
+                    <nb-card-body class="nb-card-body-child">
+                            <!-- <nb-select  id="selectedZone" name="selectedZone"  [(ngModel)]="selectedZone.idZone"  placeholder="Fábrica" nbTooltip="Fábrica" nbTooltipPlacement="top" nbTooltipStatus="danger" (emitSelected)="onChangeZone()">                   
+                                    <nb-option *ngFor="let z of filterModel?.Zones"  [value]="z.idZone">{{z.Description}}</nb-option> 
+                            </nb-select> -->
+                            <!-- <nb-select  id="selectedZone" name="selectedZone"   [(selected)]="selectedZone"  [(ngModel)] ="selectedZone"  placeholder="Fábrica" nbTooltip="Fábrica" nbTooltipPlacement="top" nbTooltipStatus="danger" (selectedChange)="onChangeZone($event)">                   
+                                <nb-option *ngFor="let z of filterModel?.Zones"  [value]="z.idZone">{{z.Description}}</nb-option> 
+                            </nb-select>
+                            <nb-select placeholder="Área" nbTooltip="Área" nbTooltipPlacement="top" nbTooltipStatus="danger" id="selectedArea" name="selectedArea"  [(selected)]="filterModel.Line" [(ngModel)] ="filterModel.Line"  (selectedChange)="onChangeLine()">
+                              <nb-option *ngFor="let l of filterModel?.Zone?.Lines" [value]="l">{{l.Description}}</nb-option> 
+                            </nb-select>
+                            <nb-select placeholder="Equipamento" nbTooltip="Equipamento" nbTooltipPlacement="top" nbTooltipStatus="danger" id="selectedStation" name="selectedStation" [(selected)]="filterModel.Station" [(ngModel)]="filterModel.Station" (selectedChange)="onChangeStation()">
+                                  <nb-option *ngFor="let s of filterModel?.Line?.Stations" [value]="s">{{s.Description}}</nb-option>
+                          </nb-select>
+                          <nb-select placeholder="Equipamento" nbTooltip="Equipamento" nbTooltipPlacement="top" nbTooltipStatus="danger"  id="selectedEquipment" name="selectedEquipment" [(selected)]="filterModel.Equipment" [(ngModel)]="filterModel.Equipment">
+                                  <nb-option *ngFor="let e of filterModel?.Station?.Equipments" [value]="e">{{e.Description}}</nb-option>
+                          </nb-select> -->
+
+                         
+                            <ng-select [items]="filterModel?.Zones"
+                                    bindLabel="Description"                                                                   
+                                    [multiple]="false"
+                                    placeholder="Fábrica"
+                                    [(ngModel)]="filterModel.Zone"
+                                    (change) = onChangeZone()
+                                    >
+                            </ng-select>
+
+                            <ng-select [items]="filterModel?.Zone?.Lines"
+                                    bindLabel="Description"                                                                      
+                                    [multiple]="false"
+                                    placeholder="Área"
+                                    [(ngModel)]="filterModel.Line"
+                                    (change) = onChangeLine()
+                                    >
+                            </ng-select>
+
+                            <ng-select [items]="filterModel?.Line?.Stations"
+                                    bindLabel="Description"                                                                      
+                                    [multiple]="false"
+                                    placeholder="Equipamento"
+                                    [(ngModel)]="filterModel.Station"
+                                    (change) = onChangeStation()
+                                    >
+                            </ng-select>
+
+
+                            <ng-select [items]="filterModel?.Station?.Equipments"
+                            bindLabel="Description"                                                                      
+                            [multiple]="false"
+                            placeholder="Equipamento"
+                            [(ngModel)]="filterModel.Equipment"
+                            >
+                            </ng-select>
+
+
+                          
+
+                          
+
+                    </nb-card-body>
+                </nb-card>
+      
+                <nb-card class="nbCardChild">
+                    <nb-card-body class="nb-card-body-child">
+                                                      <form class="form-inline">
+                                 <div class="form-group">
+                                    <div class="input-group">
+                                        <input class="form-control inputDate" placeholder="Data Inicial"
+                                                name="dpStart"  ngbDatepicker #dStart="ngbDatepicker" nbTooltip="Data Inicial" nbTooltipPlacement="top" nbTooltipStatus="danger" [(ngModel)]="filterModel.StartDateNgb">
+                                        <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary calendar" (click)="dStart.toggle()" type="button"></button>
+                                        </div>
+                                    </div>
+                                </div> 
+                                <div class="form-group">
+                                        <div class="input-group">
+                                            <input class="form-control inputDate" placeholder="Data Final"
+                                                    name="dpEnd"  ngbDatepicker #dEnd="ngbDatepicker" nbTooltip="Data Final" nbTooltipPlacement="top" nbTooltipStatus="danger" [(ngModel)]="filterModel.EndDateNgb">
+                                            <div class="input-group-append">
+                                                <button class="btn btn-outline-secondary calendar" (click)="dEnd.toggle()" type="button"></button>
+                                            </div>
+                                        </div>
+                                    </div> 
+                            </form>
+
+                    </nb-card-body>
+                </nb-card>
+                <!-- <nb-card class="nbCardChild">
+                    <nb-card-body class="nb-card-body-child">
+                            <input  nbInput placeholder="Lote" nbTooltip="Lote" nbTooltipPlacement="top" nbTooltipStatus="danger" [(ngModel)]="filterModel.Application">
+                            <input  nbInput placeholder="Diâmetro" nbTooltip="Diâmetro" nbTooltipPlacement="top" nbTooltipStatus="danger" [(ngModel)]="filterModel.Diameter">
+                            <input  nbInput placeholder="Grau" nbTooltip="Grau" nbTooltipPlacement="top" nbTooltipStatus="danger" [(ngModel)]="filterModel.Grade">
+                            <input  nbInput placeholder="Espessura" nbTooltip="Espessura" nbTooltipPlacement="top" nbTooltipStatus="danger" [(ngModel)]="filterModel.Thickness">                        
+                    </nb-card-body>
+                </nb-card>         -->
+   
+    </nb-card-body>
+    <nb-card-footer  style="height: 4.2rem;">
+      <div class="row text-center" >
+        <div class="col-sm-6">
+          <button nbButton status="basic" (click)="refreshReport()">Aplicar</button>
+        </div>
+        <div class="col-sm-6">
+          <button nbButton status="basic" (click)="clearFilter()">Limpar</button>
+      </div>
+      </div>
+    </nb-card-footer>
+  </nb-card>
